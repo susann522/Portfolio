@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description" content="Réalisation professionnelle : installation et utilisation de Google Analytics pour mesurer la visibilité d'un site web">
+
+    <title>Réalisation 3 - Google Analytics | Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+/* Mise en page commune aux trois réalisations */
+.project-intro,
+.project-detail {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin: 0 0 35px;
+}
+
+.project-box,
+.project-detail > section,
+.project-section {
+    min-width: 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 25px;
+}
+
+.project-detail > section:last-child {
+    grid-column: 1 / -1;
+}
+
+.project-box h2,
+.project-detail h2,
+.project-section h2 {
+    color: var(--text);
+    font: 600 21px "Manrope", sans-serif;
+    margin: 0 0 16px;
+}
+
+.project-box h3,
+.project-detail h3,
+.project-section h3 {
+    color: var(--accent);
+    font: 600 15px "Manrope", sans-serif;
+    margin: 22px 0 10px;
+}
+
+.project-box p,
+.project-detail p,
+.project-section p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.85;
+    margin: 0 0 12px;
+}
+
+.project-box p:last-child,
+.project-detail p:last-child,
+.project-section p:last-child {
+    margin-bottom: 0;
+}
+
+.project-detail ul,
+.project-detail ol,
+.project-section ul,
+.project-section ol {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.85;
+    padding-left: 21px;
+    margin: 12px 0;
+}
+
+.project-detail li,
+.project-section li {
+    margin-bottom: 7px;
+}
+
+.project-detail li strong,
+.project-section li strong {
+    color: var(--accent);
+}
+
+.project-section {
+    margin: 24px 0;
+}
+
+.project-section .eyebrow,
+.project-box .eyebrow,
+.project-detail .eyebrow {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    margin-bottom: 10px;
+}
+
+.tech-list,
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 18px;
+}
+
+.tech-list span,
+.tag-list span {
+    display: inline-block;
+    border: 1px solid #435449;
+    background: #1a2420;
+    color: var(--accent);
+    padding: 7px 11px;
+    font-size: 11px;
+    border-radius: 3px;
+}
+
+.competence {
+    display: inline-block;
+    background: var(--accent-dark);
+    color: var(--accent);
+    border: 1px solid #435449;
+    padding: 6px 11px;
+    border-radius: 3px;
+    font-size: 11px;
+    margin: 0 0 15px;
+}
+
+.result-box,
+.analytics-info {
+    background: #1a2420;
+    border: 1px solid #435449;
+    border-left: 3px solid var(--accent);
+    border-radius: 3px;
+    padding: 18px;
+    margin: 18px 0;
+}
+
+.result-box p,
+.analytics-info p {
+    color: #c4d0c8;
+    margin: 0;
+}
+
+.result-box h3,
+.analytics-info h3 {
+    color: var(--accent);
+    margin: 0 0 10px;
+}
+
+.step-number {
+    color: var(--accent) !important;
+    font-size: 11px !important;
+    font-weight: 700;
+    letter-spacing: .15em;
+    margin: 0 0 8px !important;
+}
+
+.command {
+    background: #0e1013;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 13px 17px;
+    margin: 14px 0;
+    overflow-x: auto;
+}
+
+.command code {
+    color: var(--accent);
+    font-size: 12px;
+}
+
+.project-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 22px 0;
+}
+
+.proof-card {
+    min-width: 0;
+    margin: 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    overflow: hidden;
+    transition: border-color .25s, transform .25s;
+}
+
+.proof-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.proof-card img {
+    display: block;
+    width: 100%;
+    height: 245px;
+    object-fit: contain;
+    object-position: center;
+    padding: 10px;
+    background: #101216;
+}
+
+.proof-card figcaption {
+    min-height: 92px;
+    padding: 15px 16px;
+    border-top: 1px solid var(--line);
+}
+
+.proof-card figcaption strong {
+    display: block;
+    color: var(--accent);
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 7px;
+}
+
+.proof-card figcaption span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.page-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 35px 0 45px;
+}
+
+.page-bottom a {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.page-bottom a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+    .project-intro,
+    .project-detail {
+        grid-template-columns: 1fr;
+    }
+
+    .project-detail > section:last-child {
+        grid-column: auto;
+    }
+
+    .project-box,
+    .project-detail > section,
+    .project-section {
+        padding: 20px;
+    }
+
+    .project-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .proof-card img {
+        height: 220px;
+    }
+
+    .page-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a class="brand" href="index.html">
+        <span class="brand-mark">P.</span>
+        <span>PORTFOLIO<small>BTS SIO</small></span>
+    </a>
+
+    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        ☰
+    </button>
+
+    <nav class="main-nav">
+        <a href="index.html">Accueil</a>
+        <a href="presentation.html">Présentation perso</a>
+        <a href="cv.html">CV</a>
+        <a href="documents.html">Documents officiels</a>
+        <a href="tableau-synthese.html">Tableau de synthèse</a>
+        <a href="realisations.html">Réalisations pro</a>
+        <a href="realisation-1.html">Réal 1</a>
+        <a href="realisation-2.html">Réal 2</a>
+        <a href="realisation-3.html" class="active">Réal 3</a>
+        <a href="veille.html">Veille techno &amp; juridique</a>
+        <a href="contact.html">Contact</a>
+        <a href="mentions-legales.html">Mentions légales</a>
+    </nav>
+
+</header>
+
+
+<main>
+
+    <!-- TITRE -->
+
+    <header class="page-header">
+
+        <p class="eyebrow">03 / RÉALISATIONS PROFESSIONNELLES</p>
+
+        <h1>Analyse de visibilité avec <span>Google Analytics</span></h1>
+
+        <p class="lead">
+            C11 — Référencer les services en ligne et mesurer leur visibilité
+        </p>
+
+    </header>
+
+
+    <!-- PRESENTATION -->
+
+    <div class="project-intro">
+
+        <section class="project-box">
+
+            <p class="eyebrow">CONTEXTE DU PROJET</p>
+
+            <h2>Présentation de la situation</h2>
+
+            <p>
+                Dans le cadre de ce travail pratique, j'ai été placé
+                dans le contexte de l'entreprise fictive
+                <strong>Terre et Bocal</strong>, une épicerie en ligne
+                spécialisée dans les confitures, conserves et produits
+                artisanaux régionaux.
+            </p>
+
+            <p>
+                Le site internet existe depuis plusieurs mois,
+                mais les ventes restent limitées.
+                La gérante, Claire, souhaite comprendre pourquoi
+                le site attire peu de clients et comment améliorer
+                sa visibilité sur Internet.
+            </p>
+
+            <p>
+                L'objectif est d'analyser le référencement et
+                l'audience du site afin de proposer des solutions
+                adaptées au budget de l'entreprise.
+            </p>
+
+        </section>
+
+
+        <section class="project-box">
+
+            <p class="eyebrow">ENVIRONNEMENT TECHNIQUE</p>
+
+            <h2>Outils utilisés</h2>
+
+            <div class="tech-list">
+                <span>Google Analytics</span>
+                <span>Google</span>
+                <span>GitHub</span>
+                <span>GitHub Pages</span>
+                <span>HTML</span>
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- OBJECTIF -->
+
+    <section class="project-section">
+
+        <p class="eyebrow">OBJECTIF</p>
+
+        <h2>Ce que je devais réaliser</h2>
+
+        <p>
+            Mettre en place Google Analytics sur le site internet
+            de Terre et Bocal afin de mesurer sa fréquentation
+            et d'obtenir des informations sur les visiteurs.
+        </p>
+
+        <p>
+            Il fallait installer la balise de suivi, vérifier
+            son fonctionnement puis consulter les rapports
+            pour comprendre le comportement des utilisateurs.
+        </p>
+
+    </section>
+
+
+    <!-- ETAPE 1 -->
+
+    <section class="project-section">
+
+        <p class="step-number">ÉTAPE 01</p>
+
+        <h2>Création et configuration de Google Analytics</h2>
+
+        <p>
+            J'ai commencé par me connecter à mon compte
+            Google Analytics afin de créer ou sélectionner
+            la propriété correspondant au site web.
+        </p>
+
+        <p>
+            Dans les paramètres d'administration, j'ai accédé
+            à la rubrique <strong>Flux de données</strong>,
+            puis sélectionné le site concerné.
+        </p>
+
+        <p>
+            Google Analytics fournit alors un identifiant
+            de mesure permettant d'identifier le flux de données.
+            Cet identifiant commence par la lettre G.
+        </p>
+
+        <div class="command">
+            <code>G-XXXXXXXXXX</code>
+        </div>
+
+        <p>
+            J'ai ensuite récupéré le code de balisage complet
+            fourni par Google Analytics pour l'intégrer
+            dans le code HTML du site.
+        </p>
+
+    </section>
+
+
+    <!-- ETAPE 2 -->
+
+    <section class="project-section">
+
+        <p class="step-number">ÉTAPE 02</p>
+
+        <h2>Installation de la balise sur le site</h2>
+
+        <p>
+            Je me suis rendu dans le dépôt GitHub contenant
+            les fichiers du site de Terre et Bocal.
+        </p>
+
+        <p>
+            J'ai ouvert le fichier <strong>index.html</strong>
+            et ajouté le code de suivi Google Analytics
+            dans la partie <code>&lt;head&gt;</code> du document.
+        </p>
+
+        <p>
+            Après avoir enregistré les modifications,
+            j'ai publié à nouveau le site avec GitHub Pages
+            afin que la balise soit prise en compte sur
+            la version en ligne.
+        </p>
+
+        <div class="analytics-info">
+
+            <h3>Point technique</h3>
+
+            <p>
+                L'identifiant de mesure seul ne suffit pas :
+                il faut intégrer le code de balisage complet
+                fourni par Google Analytics dans le fichier HTML.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ETAPE 3 -->
+
+    <section class="project-section">
+
+        <p class="step-number">ÉTAPE 03</p>
+
+        <h2>Vérification du fonctionnement</h2>
+
+        <p>
+            Une fois le site publié, je l'ai ouvert dans
+            mon navigateur afin de générer une visite.
+        </p>
+
+        <p>
+            Je suis ensuite retourné dans Google Analytics
+            pour consulter les rapports en temps réel.
+        </p>
+
+        <p>
+            Depuis le menu <strong>Rapports</strong>,
+            puis <strong>Aperçu en temps réel</strong>,
+            j'ai vérifié que ma visite apparaissait
+            dans la rubrique des utilisateurs actifs.
+        </p>
+
+        <div class="result-box">
+
+            <h3>Vérification</h3>
+
+            <p>
+                La présence d'un utilisateur actif dans
+                le rapport en temps réel permet de vérifier
+                que les données de fréquentation sont bien
+                transmises à Google Analytics.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ETAPE 4 -->
+
+    <section class="project-section">
+
+        <p class="step-number">ÉTAPE 04</p>
+
+        <h2>Analyse des statistiques</h2>
+
+        <p>
+            Après avoir vérifié l'installation, j'ai découvert
+            les différents rapports proposés par Google Analytics.
+            Ils permettent de mieux comprendre la fréquentation
+            du site et le comportement des visiteurs.
+        </p>
+
+
+        <div class="problem-card">
+
+            <h3>Nombre de visiteurs</h3>
+
+            <p>
+                Cette donnée permet de connaître le nombre
+                de personnes qui consultent le site.
+                Elle donne une première indication sur
+                son niveau de fréquentation.
+            </p>
+
+        </div>
+
+
+        <div class="problem-card">
+
+            <h3>Sources du trafic</h3>
+
+            <p>
+                Cette statistique permet de savoir comment
+                les visiteurs arrivent sur le site :
+                moteur de recherche, réseaux sociaux
+                ou accès direct.
+            </p>
+
+        </div>
+
+
+        <div class="problem-card">
+
+            <h3>Taux d'engagement</h3>
+
+            <p>
+                Il permet d'évaluer la part des visites
+                considérées comme engagées.
+                Il donne une indication sur l'intérêt
+                des visiteurs pour le contenu du site.
+            </p>
+
+        </div>
+
+
+        <div class="problem-card">
+
+            <h3>Conversions</h3>
+
+            <p>
+                Les conversions correspondent aux actions
+                importantes réalisées par les visiteurs,
+                comme une commande, l'envoi d'un formulaire
+                ou une inscription.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CAPTURES -->
+
+    <section class="project-section">
+
+        <p class="eyebrow">PREUVES DU TRAVAIL</p>
+
+        <h2>Captures d'écran du projet</h2>
+
+        <p>
+            Les captures suivantes illustrent le travail
+            réalisé sur Google Analytics et la consultation
+            des informations disponibles.
+        </p>
+
+        <div class="project-gallery">
+
+            <figure class="proof-card">
+
+                <img
+                    src="images/ggl1.png"
+                    alt="Capture de la configuration Google Analytics"
+                    loading="lazy"
+                >
+
+                <figcaption>
+                    <strong>01 — Configuration de Google Analytics</strong>
+                    <span>
+                        Création et configuration du flux
+                        de données du site web.
+                    </span>
+                </figcaption>
+
+            </figure>
+
+
+            <figure class="proof-card">
+
+                <img
+                    src="images/ggl2.png"
+                    alt="Capture des statistiques Google Analytics"
+                    loading="lazy"
+                >
+
+                <figcaption>
+                    <strong>02 — Consultation des données</strong>
+                    <span>
+                        Consultation des données et des rapports
+                        de fréquentation du site.
+                    </span>
+                </figcaption>
+
+            </figure>
+
+        </div>
+
+    </section>
+
+
+    <!-- BILAN -->
+
+    <section class="project-section">
+
+        <p class="eyebrow">BILAN PERSONNEL</p>
+
+        <h2>Compétences développées</h2>
+
+        <p>
+            Ce travail m'a permis de découvrir Google Analytics
+            et de comprendre comment un outil de mesure
+            d'audience peut aider une entreprise à améliorer
+            sa présence en ligne.
+        </p>
+
+        <p>
+            J'ai appris à installer une balise de suivi,
+            à vérifier son fonctionnement et à consulter
+            les différents rapports proposés par l'outil.
+        </p>
+
+        <ul>
+            <li>Configurer un compte et un flux Google Analytics.</li>
+            <li>Intégrer une balise de suivi dans une page HTML.</li>
+            <li>Publier les modifications avec GitHub Pages.</li>
+            <li>Vérifier la remontée des données en temps réel.</li>
+            <li>Consulter les statistiques de fréquentation.</li>
+            <li>Identifier les différentes sources de trafic.</li>
+            <li>Comprendre l'intérêt des indicateurs d'engagement et de conversion.</li>
+        </ul>
+
+        <div class="result-box">
+
+            <h3>Compétence du référentiel BTS SIO</h3>
+
+            <p>
+                <strong>C11 — Référencer les services en ligne
+                et mesurer leur visibilité.</strong>
+                Cette activité m'a permis de découvrir
+                comment mesurer la visibilité d'un site
+                internet et analyser son audience.
+            </p>
+
+        </div>
+
+        <div class="tag-list">
+            <span>Google Analytics</span>
+            <span>C11</span>
+            <span>Référencement</span>
+            <span>Analyse d'audience</span>
+            <span>GitHub Pages</span>
+        </div>
+
+    </section>
+
+
+    <!-- NAVIGATION -->
+
+    <div class="page-bottom">
+
+        <a href="realisation-2.html">
+            ← Réalisation précédente
+        </a>
+
+        <a href="realisations.html">
+            Retour aux réalisations →
+        </a>
+
+    </div>
+
+</main>
+
+
+<footer class="site-footer">
+
+    <a class="brand" href="index.html">
+        <span class="brand-mark">P.</span>
+        <span>PORTFOLIO<small>BTS SIO</small></span>
+    </a>
+
+    <p>Portfolio étudiant · BTS SIO</p>
+
+    <a href="mentions-legales.html">Mentions légales</a>
+
+</footer>
+
+<script src="js/main.js"></script>
+
+</body>
+</html>

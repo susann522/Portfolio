@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description" content="Veille technologique et juridique sur la cybersécurité, les rançongiciels et la protection des données personnelles">
+
+    <title>Veille technologique et juridique | Portfolio BTS SIO</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+/* STYLE DE LA PAGE DE VEILLE */
+
+.watch-intro {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 22px;
+    margin-bottom: 35px;
+}
+
+.watch-card,
+.watch-section {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 25px;
+}
+
+.watch-card h2,
+.watch-section h2 {
+    color: var(--text);
+    font: 600 21px "Manrope", sans-serif;
+    margin: 0 0 15px;
+}
+
+.watch-card p,
+.watch-section p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.85;
+    margin: 0 0 12px;
+}
+
+.watch-card p:last-child,
+.watch-section p:last-child {
+    margin-bottom: 0;
+}
+
+.watch-section {
+    margin: 25px 0;
+}
+
+.watch-section .eyebrow,
+.watch-card .eyebrow {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    margin-bottom: 10px;
+}
+
+.watch-section h3,
+.watch-card h3 {
+    color: var(--accent);
+    font: 600 15px "Manrope", sans-serif;
+    margin: 20px 0 10px;
+}
+
+.watch-section ul {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.85;
+    padding-left: 21px;
+    margin: 12px 0;
+}
+
+.watch-section li {
+    margin-bottom: 7px;
+}
+
+.watch-section li strong {
+    color: var(--accent);
+}
+
+.watch-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 17px;
+}
+
+.watch-tags span {
+    display: inline-block;
+    border: 1px solid #435449;
+    background: #1a2420;
+    color: var(--accent);
+    padding: 7px 11px;
+    font-size: 11px;
+    border-radius: 3px;
+}
+
+.watch-highlight {
+    background: #1a2420;
+    border: 1px solid #435449;
+    border-left: 3px solid var(--accent);
+    border-radius: 3px;
+    padding: 19px;
+    margin: 18px 0;
+}
+
+.watch-highlight h3 {
+    color: var(--accent);
+    margin: 0 0 10px;
+}
+
+.watch-highlight p {
+    color: #c4d0c8;
+    margin: 0;
+}
+
+.watch-number {
+    color: var(--accent);
+    font: 800 34px "Manrope", sans-serif;
+    margin: 8px 0;
+}
+
+.watch-number-label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.watch-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.watch-topic {
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 20px;
+}
+
+.watch-topic h3 {
+    color: var(--accent);
+    font: 600 16px "Manrope", sans-serif;
+    margin: 0 0 12px;
+}
+
+.watch-topic p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.watch-topic ul {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    padding-left: 20px;
+    margin: 10px 0 0;
+}
+
+.watch-topic li {
+    margin-bottom: 6px;
+}
+
+.watch-source {
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 20px;
+    margin: 15px 0;
+}
+
+.watch-source h3 {
+    color: var(--text);
+    font: 600 15px "Manrope", sans-serif;
+    margin: 0 0 8px;
+}
+
+.watch-source p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0 0 12px;
+}
+
+.watch-source a {
+    color: var(--accent);
+    font-size: 12px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.watch-source a:hover {
+    text-decoration: underline;
+}
+
+.source-date {
+    color: var(--accent) !important;
+    font-size: 11px !important;
+    margin-bottom: 8px !important;
+}
+
+.watch-method {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.method-card {
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 18px;
+}
+
+.method-card span {
+    display: block;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    margin-bottom: 10px;
+}
+
+.method-card h3 {
+    color: var(--text);
+    font: 600 15px "Manrope", sans-serif;
+    margin: 0 0 9px;
+}
+
+.method-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.watch-conclusion {
+    background: #1a2420;
+    border: 1px solid #435449;
+    border-left: 3px solid var(--accent);
+    border-radius: 5px;
+    padding: 22px;
+    margin: 20px 0;
+}
+
+.watch-conclusion h3 {
+    color: var(--accent);
+    margin: 0 0 12px;
+}
+
+.watch-conclusion p {
+    color: #c4d0c8;
+    font-size: 13px;
+    line-height: 1.85;
+    margin: 0;
+}
+
+.watch-date {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+.page-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 35px 0 45px;
+}
+
+.page-bottom a {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.page-bottom a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+
+    .watch-intro,
+    .watch-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .watch-method {
+        grid-template-columns: 1fr;
+    }
+
+    .watch-card,
+    .watch-section {
+        padding: 20px;
+    }
+
+    .page-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+    </style>
+</head>
+
+
+<body>
+
+<header class="site-header">
+
+    <a class="brand" href="index.html">
+        <span class="brand-mark">P.</span>
+        <span>PORTFOLIO<small>BTS SIO</small></span>
+    </a>
+
+    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        ☰
+    </button>
+
+    <nav class="main-nav">
+        <a href="index.html">Accueil</a>
+        <a href="presentation.html">Présentation perso</a>
+        <a href="cv.html">CV</a>
+        <a href="documents.html">Documents officiels</a>
+        <a href="tableau-synthese.html">Tableau de synthèse</a>
+        <a href="realisations.html">Réalisations pro</a>
+        <a href="realisation-1.html">Réal 1</a>
+        <a href="realisation-2.html">Réal 2</a>
+        <a href="realisation-3.html">Réal 3</a>
+        <a href="veille.html" class="active">Veille techno &amp; juridique</a>
+        <a href="contact.html">Contact</a>
+        <a href="mentions-legales.html">Mentions légales</a>
+    </nav>
+
+</header>
+
+
+<main>
+
+    <!-- TITRE -->
+
+    <header class="page-header">
+
+        <p class="eyebrow">04 / VEILLE PROFESSIONNELLE</p>
+
+        <h1>Veille technologique <span>&amp; juridique</span></h1>
+
+        <p class="lead">
+            Cybersécurité : protéger les systèmes et les données des entreprises
+        </p>
+
+    </header>
+
+
+    <!-- INTRODUCTION -->
+
+    <div class="watch-intro">
+
+        <section class="watch-card">
+
+            <p class="eyebrow">PRÉSENTATION</p>
+
+            <h2>Qu'est-ce qu'une veille ?</h2>
+
+            <p>
+                Une veille technologique et juridique consiste à
+                rechercher, sélectionner et suivre régulièrement
+                des informations sur un domaine précis.
+            </p>
+
+            <p>
+                Elle permet de rester informé des nouvelles
+                technologies, des menaces informatiques et des
+                évolutions des lois et réglementations.
+            </p>
+
+            <p>
+                Dans le domaine de l'informatique, cette démarche
+                est importante pour anticiper les risques,
+                adapter les pratiques professionnelles et
+                maintenir ses connaissances à jour.
+            </p>
+
+        </section>
+
+
+        <section class="watch-card">
+
+            <p class="eyebrow">MON THÈME DE VEILLE</p>
+
+            <h2>La cybersécurité</h2>
+
+            <p>
+                J'ai choisi de suivre l'évolution des cybermenaces
+                et les moyens de protéger les systèmes informatiques
+                des entreprises.
+            </p>
+
+            <p>
+                Ce sujet est directement lié à l'administration
+                des systèmes et des réseaux, ainsi qu'à la
+                protection des données.
+            </p>
+
+            <div class="watch-tags">
+                <span>Cybersécurité</span>
+                <span>Réseaux</span>
+                <span>Rançongiciels</span>
+                <span>RGPD</span>
+                <span>Protection des données</span>
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- OBJECTIFS -->
+
+    <section class="watch-section">
+
+        <p class="eyebrow">01 / OBJECTIFS</p>
+
+        <h2>Pourquoi ce sujet ?</h2>
+
+        <p>
+            Les entreprises utilisent quotidiennement des systèmes
+            informatiques pour stocker leurs informations,
+            communiquer et assurer leur activité.
+            Ces systèmes peuvent être la cible de cyberattaques.
+        </p>
+
+        <p>
+            J'ai choisi ce thème pour mieux comprendre les risques
+            auxquels les organisations sont exposées et découvrir
+            les solutions permettant de renforcer leur sécurité.
+        </p>
+
+        <div class="watch-grid">
+
+            <article class="watch-topic">
+
+                <h3>Veille technologique</h3>
+
+                <p>
+                    Suivre les évolutions techniques et les
+                    nouvelles menaces liées à la cybersécurité.
+                </p>
+
+                <ul>
+                    <li>Les cyberattaques et les rançongiciels.</li>
+                    <li>Les vulnérabilités informatiques.</li>
+                    <li>Les outils de protection des réseaux.</li>
+                    <li>Les sauvegardes et la restauration.</li>
+                </ul>
+
+            </article>
+
+
+            <article class="watch-topic">
+
+                <h3>Veille juridique</h3>
+
+                <p>
+                    Suivre les règles qui encadrent la sécurité
+                    informatique et la protection des informations.
+                </p>
+
+                <ul>
+                    <li>Le RGPD.</li>
+                    <li>La protection des données personnelles.</li>
+                    <li>Les obligations des entreprises.</li>
+                    <li>La notification des violations de données.</li>
+                </ul>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- VEILLE TECHNOLOGIQUE -->
+
+    <section class="watch-section">
+
+        <p class="eyebrow">02 / VEILLE TECHNOLOGIQUE</p>
+
+        <h2>Les rançongiciels : une menace persistante</h2>
+
+        <p>
+            Un rançongiciel, également appelé ransomware,
+            est un logiciel malveillant qui bloque l'accès
+            aux fichiers d'une victime, généralement en
+            les chiffrant.
+        </p>
+
+        <p>
+            Les cybercriminels demandent ensuite une rançon
+            en échange d'une possibilité de récupération
+            des données. Certaines attaques s'accompagnent
+            également d'un vol de données afin de faire
+            pression sur l'organisation.
+        </p>
+
+        <div class="watch-highlight">
+
+            <h3>Information issue de l'ANSSI</h3>
+
+            <div class="watch-number">128</div>
+
+            <p>
+                compromissions par rançongiciel ont été portées
+                à la connaissance de l'ANSSI en 2025.
+                Les PME, TPE et ETI restent particulièrement
+                concernées par cette menace.
+            </p>
+
+            <p class="watch-date">
+                Source : Panorama de la cybermenace 2025,
+                publié le 11 mars 2026.
+            </p>
+
+        </div>
+
+        <h3>Quelles conséquences pour une entreprise ?</h3>
+
+        <ul>
+            <li>Indisponibilité des fichiers et des applications.</li>
+            <li>Interruption de l'activité professionnelle.</li>
+            <li>Perte ou divulgation d'informations confidentielles.</li>
+            <li>Coûts liés à la remise en état du système informatique.</li>
+            <li>Perte de confiance des clients et des partenaires.</li>
+        </ul>
+
+        <h3>Comment se protéger ?</h3>
+
+        <p>
+            Plusieurs mesures techniques permettent de réduire
+            les risques et de limiter les conséquences d'une attaque.
+        </p>
+
+        <div class="watch-grid">
+
+            <article class="watch-topic">
+
+                <h3>Les sauvegardes</h3>
+
+                <p>
+                    Effectuer régulièrement des sauvegardes
+                    et conserver des copies isolées du réseau
+                    permet de restaurer les données après
+                    une attaque.
+                </p>
+
+            </article>
+
+
+            <article class="watch-topic">
+
+                <h3>Les mises à jour</h3>
+
+                <p>
+                    Maintenir les systèmes d'exploitation
+                    et les logiciels à jour permet de corriger
+                    les vulnérabilités connues.
+                </p>
+
+            </article>
+
+
+            <article class="watch-topic">
+
+                <h3>Le pare-feu</h3>
+
+                <p>
+                    Un pare-feu permet de contrôler les flux
+                    réseau entrants et sortants selon des
+                    règles de sécurité définies.
+                </p>
+
+            </article>
+
+
+            <article class="watch-topic">
+
+                <h3>La sensibilisation</h3>
+
+                <p>
+                    Former les utilisateurs à reconnaître
+                    les tentatives de phishing et les pièces
+                    jointes suspectes permet de limiter
+                    les erreurs humaines.
+                </p>
+
+            </article>
+
+        </div>
+
+        <div class="watch-source">
+
+            <p class="source-date">11 MARS 2026 — ANSSI</p>
+
+            <h3>Panorama de la cybermenace 2025</h3>
+
+            <p>
+                L'ANSSI présente les principales menaces
+                informatiques observées en France en 2025
+                et analyse les évolutions des méthodes
+                utilisées par les cybercriminels.
+            </p>
+
+            <a href="https://cyber.gouv.fr/nous-connaitre/publications/panoramas-de-la-cybermenace/panorama-de-la-cybermenace-2025/"
+               target="_blank" rel="noopener noreferrer">
+                Consulter le rapport de l'ANSSI →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- VEILLE JURIDIQUE -->
+
+    <section class="watch-section">
+
+        <p class="eyebrow">03 / VEILLE JURIDIQUE</p>
+
+        <h2>Le RGPD et la protection des données personnelles</h2>
+
+        <p>
+            Le RGPD, ou Règlement général sur la protection
+            des données, est un règlement européen applicable
+            depuis le 25 mai 2018.
+        </p>
+
+        <p>
+            Il encadre la collecte, l'utilisation, la conservation
+            et la protection des données personnelles.
+            Il concerne les organismes qui traitent des données
+            de personnes situées dans l'Union européenne,
+            selon les conditions prévues par le règlement.
+        </p>
+
+        <h3>Qu'est-ce qu'une donnée personnelle ?</h3>
+
+        <p>
+            Une donnée personnelle est une information permettant
+            d'identifier directement ou indirectement une personne.
+        </p>
+
+        <ul>
+            <li>Nom et prénom.</li>
+            <li>Adresse e-mail.</li>
+            <li>Numéro de téléphone.</li>
+            <li>Adresse postale.</li>
+            <li>Adresse IP, dans les conditions prévues par le RGPD.</li>
+        </ul>
+
+        <h3>Quelles sont les obligations des entreprises ?</h3>
+
+        <ul>
+            <li>Collecter uniquement les données nécessaires.</li>
+            <li>Informer les personnes sur l'utilisation de leurs données.</li>
+            <li>Protéger les données contre les accès non autorisés.</li>
+            <li>Respecter les droits des personnes concernées.</li>
+            <li>Conserver les données pendant une durée adaptée.</li>
+        </ul>
+
+
+        <div class="watch-highlight">
+
+            <h3>Le délai de notification de 72 heures</h3>
+
+            <div class="watch-number">72 h</div>
+
+            <p>
+                Lorsqu'une violation de données personnelles
+                présente un risque pour les droits et libertés
+                des personnes concernées, l'organisme responsable
+                doit la notifier à la CNIL dans les meilleurs délais
+                et, si possible, au plus tard dans les 72 heures
+                après en avoir pris connaissance.
+            </p>
+
+            <p>
+                Si le risque est élevé, les personnes concernées
+                doivent également être informées, sauf exception
+                prévue par le règlement.
+            </p>
+
+        </div>
+
+
+        <h3>Exemple concret</h3>
+
+        <p>
+            Une entreprise subit une cyberattaque et des
+            informations personnelles de ses clients sont
+            consultées ou récupérées sans autorisation.
+        </p>
+
+        <p>
+            L'entreprise doit analyser l'incident, évaluer
+            les risques pour les personnes concernées,
+            documenter la violation et effectuer les
+            notifications nécessaires conformément au RGPD.
+        </p>
+
+        <div class="watch-source">
+
+            <p class="source-date">SOURCE OFFICIELLE — CNIL</p>
+
+            <h3>Notifier une violation de données personnelles</h3>
+
+            <p>
+                La CNIL explique les démarches à suivre lorsqu'une
+                organisation constate une violation de données
+                personnelles et précise les obligations prévues
+                par les articles 33 et 34 du RGPD.
+            </p>
+
+            <a href="https://www.cnil.fr/fr/cnil-direct/question/reglement-europeen-quand-faut-il-notifier-une-violation-de-donnees-la-cnil"
+               target="_blank" rel="noopener noreferrer">
+                Consulter les explications de la CNIL →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- SOURCES -->
+
+    <section class="watch-section">
+
+        <p class="eyebrow">04 / SOURCES D'INFORMATION</p>
+
+        <h2>Où effectuer mes recherches ?</h2>
+
+        <p>
+            Pour réaliser cette veille, je privilégie
+            les sites institutionnels et les organismes
+            spécialisés dans la cybersécurité et la
+            protection des données.
+        </p>
+
+
+        <div class="watch-source">
+
+            <h3>ANSSI — Agence nationale de la sécurité des systèmes d'information</h3>
+
+            <p>
+                Organisme français spécialisé dans la cybersécurité.
+                Il publie des alertes, des recommandations,
+                des guides et des rapports sur les menaces informatiques.
+            </p>
+
+            <a href="https://cyber.gouv.fr/"
+               target="_blank" rel="noopener noreferrer">
+                Consulter le site de l'ANSSI →
+            </a>
+
+        </div>
+
+
+        <div class="watch-source">
+
+            <h3>CNIL — Commission nationale de l'informatique et des libertés</h3>
+
+            <p>
+                Autorité française chargée de veiller à la
+                protection des données personnelles.
+                Elle publie des informations sur le RGPD
+                et les obligations des organismes.
+            </p>
+
+            <a href="https://www.cnil.fr/"
+               target="_blank" rel="noopener noreferrer">
+                Consulter le site de la CNIL →
+            </a>
+
+        </div>
+
+
+        <div class="watch-source">
+
+            <h3>CERT-FR</h3>
+
+            <p>
+                Le centre gouvernemental de veille, d'alerte
+                et de réponse aux attaques informatiques publie
+                des alertes et des avis de sécurité concernant
+                les vulnérabilités et les menaces.
+            </p>
+
+            <a href="https://www.cert.ssi.gouv.fr/"
+               target="_blank" rel="noopener noreferrer">
+                Consulter le site du CERT-FR →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- METHODE -->
+
+    <section class="watch-section">
+
+        <p class="eyebrow">05 / MÉTHODOLOGIE</p>
+
+        <h2>Comment organiser ma veille ?</h2>
+
+        <p>
+            Pour effectuer une veille efficace, il est important
+            de suivre une méthode régulière afin de rechercher,
+            sélectionner et exploiter les informations pertinentes.
+        </p>
+
+        <div class="watch-method">
+
+            <article class="method-card">
+
+                <span>ÉTAPE 01</span>
+
+                <h3>Rechercher</h3>
+
+                <p>
+                    Consulter régulièrement les sites de l'ANSSI,
+                    de la CNIL et du CERT-FR pour repérer
+                    les nouvelles informations.
+                </p>
+
+            </article>
+
+
+            <article class="method-card">
+
+                <span>ÉTAPE 02</span>
+
+                <h3>Sélectionner</h3>
+
+                <p>
+                    Vérifier la fiabilité des informations,
+                    leur date de publication et leur rapport
+                    avec le thème choisi.
+                </p>
+
+            </article>
+
+
+            <article class="method-card">
+
+                <span>ÉTAPE 03</span>
+
+                <h3>Analyser</h3>
+
+                <p>
+                    Résumer les informations importantes
+                    et identifier leurs conséquences
+                    pour les entreprises et les professionnels.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONCLUSION -->
+
+    <section class="watch-section">
+
+        <p class="eyebrow">06 / BILAN PERSONNEL</p>
+
+        <h2>Ce que m'apporte cette veille</h2>
+
+        <div class="watch-conclusion">
+
+            <h3>Conclusion</h3>
+
+            <p>
+                Cette veille me permet de mieux comprendre
+                les enjeux actuels de la cybersécurité
+                et l'importance de protéger les systèmes
+                informatiques des entreprises.
+                J'ai également découvert que la sécurité
+                ne repose pas uniquement sur des solutions
+                techniques : elle implique aussi le respect
+                d'obligations juridiques, notamment concernant
+                les données personnelles.
+                Ce sujet me permet d'approfondir mes connaissances
+                en administration des systèmes et des réseaux
+                et de mieux comprendre les responsabilités
+                d'un professionnel de l'informatique.
+            </p>
+
+        </div>
+
+        <p>
+            Cette veille est destinée à être actualisée
+            régulièrement avec de nouvelles informations,
+            alertes de sécurité et évolutions réglementaires.
+        </p>
+
+        <p class="watch-date">
+            Dernière mise à jour : décembre 2026.
+        </p>
+
+    </section>
+
+
+    <!-- NAVIGATION -->
+
+    <div class="page-bottom">
+
+        <a href="realisations.html">
+            ← Retour aux réalisations
+        </a>
+
+        <a href="contact.html">
+            Me contacter →
+        </a>
+
+    </div>
+
+</main>
+
+
+<footer class="site-footer">
+
+    <a class="brand" href="index.html">
+        <span class="brand-mark">P.</span>
+        <span>PORTFOLIO<small>BTS SIO</small></span>
+    </a>
+
+    <p>Portfolio étudiant · BTS SIO</p>
+
+    <a href="mentions-legales.html">Mentions légales</a>
+
+</footer>
+
+<script src="js/main.js"></script>
+
+</body>
+</html>

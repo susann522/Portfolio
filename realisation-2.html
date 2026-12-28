@@ -1,0 +1,869 @@
+
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description" content="Réalisation professionnelle : gestion et suivi de tickets d'assistance avec GLPI">
+
+    <title>Réalisation 2 - Suivi de tickets GLPI | Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+/* Mise en page commune aux trois réalisations */
+.project-intro,
+.project-detail {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin: 0 0 35px;
+}
+
+.project-box,
+.project-detail > section,
+.project-section {
+    min-width: 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 25px;
+}
+
+.project-detail > section:last-child {
+    grid-column: 1 / -1;
+}
+
+.project-box h2,
+.project-detail h2,
+.project-section h2 {
+    color: var(--text);
+    font: 600 21px "Manrope", sans-serif;
+    margin: 0 0 16px;
+}
+
+.project-box h3,
+.project-detail h3,
+.project-section h3 {
+    color: var(--accent);
+    font: 600 15px "Manrope", sans-serif;
+    margin: 22px 0 10px;
+}
+
+.project-box p,
+.project-detail p,
+.project-section p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.85;
+    margin: 0 0 12px;
+}
+
+.project-box p:last-child,
+.project-detail p:last-child,
+.project-section p:last-child {
+    margin-bottom: 0;
+}
+
+.project-detail ul,
+.project-detail ol,
+.project-section ul,
+.project-section ol {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.85;
+    padding-left: 21px;
+    margin: 12px 0;
+}
+
+.project-detail li,
+.project-section li {
+    margin-bottom: 7px;
+}
+
+.project-detail li strong,
+.project-section li strong {
+    color: var(--accent);
+}
+
+.project-section {
+    margin: 24px 0;
+}
+
+.project-section .eyebrow,
+.project-box .eyebrow,
+.project-detail .eyebrow {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    margin-bottom: 10px;
+}
+
+.tech-list,
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 18px;
+}
+
+.tech-list span,
+.tag-list span {
+    display: inline-block;
+    border: 1px solid #435449;
+    background: #1a2420;
+    color: var(--accent);
+    padding: 7px 11px;
+    font-size: 11px;
+    border-radius: 3px;
+}
+
+.competence {
+    display: inline-block;
+    background: var(--accent-dark);
+    color: var(--accent);
+    border: 1px solid #435449;
+    padding: 6px 11px;
+    border-radius: 3px;
+    font-size: 11px;
+    margin: 0 0 15px;
+}
+
+.result-box {
+    background: #1a2420;
+    border: 1px solid #435449;
+    border-left: 3px solid var(--accent);
+    border-radius: 3px;
+    padding: 18px;
+    margin: 18px 0;
+}
+
+.result-box p {
+    color: #c4d0c8;
+    margin: 0;
+}
+
+.result-box h3 {
+    color: var(--accent);
+    margin: 0 0 10px;
+}
+
+.step-number {
+    color: var(--accent) !important;
+    font-size: 11px !important;
+    font-weight: 700;
+    letter-spacing: .15em;
+    margin: 0 0 8px !important;
+}
+
+.problem-card {
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 3px;
+    padding: 18px;
+    margin: 15px 0;
+}
+
+.problem-card h3 {
+    font-size: 15px;
+    margin: 0 0 10px;
+}
+
+.problem-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 6px 0;
+}
+
+.project-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 22px 0;
+}
+
+.proof-card {
+    min-width: 0;
+    margin: 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    overflow: hidden;
+    transition: border-color .25s, transform .25s;
+}
+
+.proof-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.proof-card img {
+    display: block;
+    width: 100%;
+    height: 245px;
+    object-fit: contain;
+    object-position: center;
+    padding: 10px;
+    background: #101216;
+}
+
+.proof-card figcaption {
+    min-height: 92px;
+    padding: 15px 16px;
+    border-top: 1px solid var(--line);
+}
+
+.proof-card figcaption strong {
+    display: block;
+    color: var(--accent);
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 7px;
+}
+
+.proof-card figcaption span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.page-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 35px 0 45px;
+}
+
+.page-bottom a {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.page-bottom a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+    .project-intro,
+    .project-detail {
+        grid-template-columns: 1fr;
+    }
+
+    .project-detail > section:last-child {
+        grid-column: auto;
+    }
+
+    .project-box,
+    .project-detail > section,
+    .project-section {
+        padding: 20px;
+    }
+
+    .project-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .proof-card img {
+        height: 220px;
+    }
+
+    .page-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a class="brand" href="index.html">
+        <span class="brand-mark">P.</span>
+        <span>PORTFOLIO<small>BTS SIO</small></span>
+    </a>
+
+    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        ☰
+    </button>
+
+    <nav class="main-nav">
+        <a href="index.html">Accueil</a>
+        <a href="presentation.html">Présentation perso</a>
+        <a href="cv.html">CV</a>
+        <a href="documents.html">Documents officiels</a>
+        <a href="tableau-synthese.html">Tableau de synthèse</a>
+        <a href="realisations.html">Réalisations pro</a>
+        <a href="realisation-1.html">Réal 1</a>
+        <a href="realisation-2.html" class="active">Réal 2</a>
+        <a href="realisation-3.html">Réal 3</a>
+        <a href="veille.html">Veille techno &amp; juridique</a>
+        <a href="contact.html">Contact</a>
+        <a href="mentions-legales.html">Mentions légales</a>
+    </nav>
+
+</header>
+
+
+<main>
+
+    <!-- TITRE -->
+
+    <header class="page-header">
+
+        <p class="eyebrow">03 / RÉALISATIONS PROFESSIONNELLES</p>
+
+        <h1>Suivi des tickets avec <span>GLPI</span></h1>
+
+        <p class="lead">
+            C7 — Collecter, suivre et orienter les demandes
+        </p>
+
+    </header>
+
+
+    <!-- PRESENTATION -->
+
+    <div class="project-intro">
+
+        <section class="project-box">
+
+            <p class="eyebrow">CONTEXTE DU PROJET</p>
+
+            <h2>Présentation de la situation</h2>
+
+            <p>
+                Dans le cadre d'une mise en situation professionnelle,
+                j'ai été placé dans le contexte d'une entreprise
+                fictive composée d'environ 50 collaborateurs.
+            </p>
+
+            <p>
+                Cette entreprise souhaite organiser la gestion de
+                ses demandes d'assistance informatique afin de
+                faciliter leur traitement et leur suivi.
+            </p>
+
+            <p>
+                L'objectif est d'utiliser GLPI pour centraliser
+                les tickets, les attribuer aux bonnes personnes
+                et suivre leur évolution jusqu'à leur clôture.
+            </p>
+
+        </section>
+
+
+        <section class="project-box">
+
+            <p class="eyebrow">ENVIRONNEMENT TECHNIQUE</p>
+
+            <h2>Outil utilisé</h2>
+
+            <div class="tech-list">
+                <span>GLPI</span>
+                <span>Gestion des tickets</span>
+                <span>Support informatique</span>
+                <span>Gestion des utilisateurs</span>
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- OBJECTIF -->
+
+    <section class="project-section">
+
+        <p class="eyebrow">OBJECTIF</p>
+
+        <h2>Ce que je devais réaliser</h2>
+
+        <p>
+            Mettre en place un processus de gestion des demandes
+            d'assistance en utilisant les différents profils
+            disponibles dans GLPI.
+        </p>
+
+        <p>
+            Il fallait créer des tickets, les qualifier, les
+            attribuer à un technicien, suivre leur résolution
+            et les clôturer une fois le problème traité.
+        </p>
+
+    </section>
+
+
+    <!-- PROFILS -->
+
+    <section class="project-section">
+
+        <p class="eyebrow">ORGANISATION</p>
+
+        <h2>Les différents profils utilisateurs</h2>
+
+        <p>
+            Pour reproduire le fonctionnement d'un service informatique,
+            plusieurs profils ont été utilisés dans GLPI.
+            Chaque profil possède des droits et des responsabilités
+            différents.
+        </p>
+
+        <div class="project-detail">
+
+            <section>
+
+                <h3>Super-administrateur</h3>
+
+                <p>
+                    Il possède les droits d'administration de GLPI.
+                    Il peut gérer les utilisateurs, les profils
+                    et les paramètres de l'application.
+                </p>
+
+            </section>
+
+
+            <section>
+
+                <h3>Self-service</h3>
+
+                <p>
+                    Ce profil est destiné aux collaborateurs.
+                    Il permet de créer des demandes d'assistance
+                    et de consulter leur avancement.
+                </p>
+
+            </section>
+
+
+            <section>
+
+                <h3>Hotliner</h3>
+
+                <p>
+                    Il réceptionne les tickets, analyse les demandes,
+                    définit leur priorité et les attribue aux
+                    techniciens concernés.
+                </p>
+
+            </section>
+
+
+            <section>
+
+                <h3>Technicien</h3>
+
+                <p>
+                    Il prend en charge les tickets qui lui sont
+                    attribués, réalise les interventions nécessaires
+                    et renseigne les solutions apportées.
+                </p>
+
+            </section>
+
+        </div>
+
+    </section>
+
+
+    <!-- ETAPE 1 -->
+
+    <section class="project-section">
+
+        <p class="step-number">ÉTAPE 01</p>
+
+        <h2>Création des tickets</h2>
+
+        <p>
+            La première étape consiste à créer les demandes
+            d'assistance dans GLPI.
+        </p>
+
+        <p>
+            Depuis le menu <strong>Assistance</strong>, puis
+            <strong>Tickets</strong>, il est possible d'ajouter
+            un nouveau ticket.
+        </p>
+
+        <p>
+            Plusieurs informations doivent être renseignées :
+        </p>
+
+        <ul>
+            <li>Le titre du ticket.</li>
+            <li>La description du problème ou de la demande.</li>
+            <li>Le type : incident ou demande.</li>
+            <li>Le niveau d'urgence : basse, moyenne ou haute.</li>
+        </ul>
+
+        <p>
+            Une fois les informations renseignées, le ticket
+            est enregistré dans GLPI.
+        </p>
+
+    </section>
+
+
+    <!-- ETAPE 2 -->
+
+    <section class="project-section">
+
+        <p class="step-number">ÉTAPE 02</p>
+
+        <h2>Qualification et attribution</h2>
+
+        <p>
+            Après la création du ticket, le hotliner peut
+            consulter la demande afin de comprendre le problème
+            et déterminer le niveau de priorité.
+        </p>
+
+        <p>
+            Il peut ensuite attribuer le ticket à un technicien
+            compétent pour traiter la demande.
+        </p>
+
+        <p>
+            Cette attribution permet de répartir les demandes
+            entre les membres du service informatique et de
+            faciliter leur prise en charge.
+        </p>
+
+    </section>
+
+
+    <!-- ETAPE 3 -->
+
+    <section class="project-section">
+
+        <p class="step-number">ÉTAPE 03</p>
+
+        <h2>Prise en charge et résolution</h2>
+
+        <p>
+            Le technicien consulte les tickets qui lui sont
+            attribués et réalise les actions nécessaires
+            pour résoudre le problème.
+        </p>
+
+        <p>
+            Il peut ajouter des informations au ticket afin
+            de décrire son intervention et renseigner la solution
+            apportée à l'utilisateur.
+        </p>
+
+        <p>
+            Une fois le problème résolu, le ticket peut être
+            transmis pour validation.
+        </p>
+
+    </section>
+
+
+    <!-- SITUATIONS -->
+
+    <section class="project-section">
+
+        <p class="eyebrow">MISE EN SITUATION</p>
+
+        <h2>Les différentes demandes traitées</h2>
+
+        <p>
+            Plusieurs situations ont été étudiées afin de
+            mettre en pratique la gestion des tickets
+            et les différents types de demandes.
+        </p>
+
+
+        <div class="problem-card">
+
+            <h3>Situation 1 — Ordinateur qui ne démarre plus</h3>
+
+            <p>
+                Un utilisateur signale que son ordinateur
+                ne démarre plus.
+            </p>
+
+            <p>
+                Il s'agit d'un <strong>incident</strong>,
+                car un équipement ne fonctionne plus correctement.
+            </p>
+
+        </div>
+
+
+        <div class="problem-card">
+
+            <h3>Situation 2 — Modification des droits d'accès</h3>
+
+            <p>
+                Un utilisateur demande une modification
+                de ses droits d'accès dans Active Directory.
+            </p>
+
+            <p>
+                Il s'agit d'une <strong>demande</strong>,
+                car une modification planifiée doit être réalisée
+                sur les autorisations de l'utilisateur.
+            </p>
+
+        </div>
+
+
+        <div class="problem-card">
+
+            <h3>Situation 3 — Problème de connexion réseau</h3>
+
+            <p>
+                Plusieurs utilisateurs rencontrent des difficultés
+                pour se connecter au réseau.
+            </p>
+
+            <p>
+                Il s'agit d'un <strong>problème</strong>
+                pouvant avoir une cause commune et nécessitant
+                une analyse plus approfondie.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CAPTURES -->
+
+    <section class="project-section">
+
+        <p class="eyebrow">PREUVES DU TRAVAIL</p>
+
+        <h2>Captures d'écran du projet</h2>
+
+        <p>
+            Les captures suivantes illustrent les différentes
+            situations réalisées dans GLPI ainsi que le résultat
+            du traitement des tickets.
+        </p>
+
+        <div class="project-gallery">
+
+            <figure class="proof-card">
+
+                <img
+                    src="images/ticket1.png"
+                    alt="Ticket concernant un ordinateur qui ne démarre plus"
+                    loading="lazy"
+                >
+
+                <figcaption>
+                    <strong>01 — Incident informatique</strong>
+                    <span>
+                        Création d'un ticket pour un ordinateur
+                        qui ne démarre plus.
+                    </span>
+                </figcaption>
+
+            </figure>
+
+
+            <figure class="proof-card">
+
+                <img
+                    src="images/ticket2.png"
+                    alt="Ticket concernant une modification des droits d'accès"
+                    loading="lazy"
+                >
+
+                <figcaption>
+                    <strong>02 — Demande de modification</strong>
+                    <span>
+                        Demande de modification des droits
+                        d'accès dans Active Directory.
+                    </span>
+                </figcaption>
+
+            </figure>
+
+
+            <figure class="proof-card">
+
+                <img
+                    src="images/ticket3.png"
+                    alt="Ticket concernant un problème de connexion réseau"
+                    loading="lazy"
+                >
+
+                <figcaption>
+                    <strong>03 — Problème réseau</strong>
+                    <span>
+                        Signalement de difficultés de connexion
+                        rencontrées par plusieurs utilisateurs.
+                    </span>
+                </figcaption>
+
+            </figure>
+
+
+            <figure class="proof-card">
+
+                <img
+                    src="images/ticket4.png"
+                    alt="Liste des tickets résolus et clôturés dans GLPI"
+                    loading="lazy"
+                >
+
+                <figcaption>
+                    <strong>04 — Résolution et clôture</strong>
+                    <span>
+                        Visualisation des tickets traités,
+                        résolus puis clôturés.
+                    </span>
+                </figcaption>
+
+            </figure>
+
+        </div>
+
+    </section>
+
+
+    <!-- ETAPE 4 -->
+
+    <section class="project-section">
+
+        <p class="step-number">ÉTAPE 04</p>
+
+        <h2>Validation et clôture des tickets</h2>
+
+        <p>
+            Après l'intervention du technicien, la solution
+            apportée est vérifiée afin de s'assurer que la
+            demande a bien été traitée.
+        </p>
+
+        <p>
+            Une fois la résolution validée, le ticket passe
+            au statut <strong>Clos</strong>.
+        </p>
+
+        <div class="result-box">
+
+            <h3>Résultat obtenu</h3>
+
+            <p>
+                Les différentes demandes ont pu être créées,
+                suivies, attribuées et traitées dans GLPI.
+                Le processus permet de conserver un historique
+                des interventions et de connaître l'état
+                d'avancement de chaque ticket.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- BILAN -->
+
+    <section class="project-section">
+
+        <p class="eyebrow">BILAN PERSONNEL</p>
+
+        <h2>Compétences développées</h2>
+
+        <p>
+            Ce travail m'a permis de découvrir plus précisément
+            le fonctionnement d'un service d'assistance informatique
+            et l'utilisation de GLPI pour organiser les demandes.
+        </p>
+
+        <p>
+            J'ai appris à différencier les types de tickets,
+            à comprendre les rôles des différents profils
+            et à suivre une demande depuis sa création
+            jusqu'à sa clôture.
+        </p>
+
+        <ul>
+            <li>Créer et renseigner un ticket d'assistance.</li>
+            <li>Différencier un incident, une demande et un problème.</li>
+            <li>Qualifier et prioriser une demande.</li>
+            <li>Attribuer un ticket à un technicien.</li>
+            <li>Suivre l'avancement d'une intervention.</li>
+            <li>Renseigner une solution et clôturer un ticket.</li>
+        </ul>
+
+        <div class="result-box">
+
+            <h3>Compétence du référentiel BTS SIO</h3>
+
+            <p>
+                <strong>C7 — Collecter, suivre et orienter les demandes.</strong>
+                Cette activité m'a permis de mettre en pratique
+                le suivi des demandes d'assistance et leur
+                orientation vers les personnes compétentes.
+            </p>
+
+        </div>
+
+        <div class="tag-list">
+            <span>GLPI</span>
+            <span>C7</span>
+            <span>Gestion des incidents</span>
+            <span>Support informatique</span>
+            <span>Suivi des tickets</span>
+        </div>
+
+    </section>
+
+
+    <!-- NAVIGATION -->
+
+    <div class="page-bottom">
+
+        <a href="realisation-1.html">
+            ← Réalisation précédente
+        </a>
+
+        <a href="realisation-3.html">
+            Réalisation suivante →
+        </a>
+
+    </div>
+
+</main>
+
+
+<footer class="site-footer">
+
+    <a class="brand" href="index.html">
+        <span class="brand-mark">P.</span>
+        <span>PORTFOLIO<small>BTS SIO</small></span>
+    </a>
+
+    <p>Portfolio étudiant · BTS SIO</p>
+
+    <a href="mentions-legales.html">Mentions légales</a>
+
+</footer>
+
+<script src="js/main.js"></script>
+
+</body>
+</html>

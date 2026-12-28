@@ -1,0 +1,13 @@
+PORTFOLIO — GUIDE RAPIDE
+
+1. Décompressez l'archive.
+2. Ouvrez index.html dans un navigateur pour consulter le site.
+3. Personnalisez les textes d'exemple dans les fichiers HTML.
+4. Remplacez l'adresse e-mail d'exemple dans contact.html ET js/main.js.
+5. Ajoutez votre photo dans le dossier du site et remplacez le bloc portrait-placeholder dans presentation.html.
+6. Ajoutez vos PDF dans le dossier documents/ et créez les liens correspondants.
+7. Publiez le dossier complet sur un hébergeur statique (GitHub Pages, Netlify, etc.).
+
+Le site est composé de plusieurs pages HTML et partage une feuille de style CSS et un fichier JavaScript.
+Le formulaire de contact ouvre le logiciel de messagerie du visiteur : aucun serveur n'est requis.
+Les contenus entre crochets ou les textes indiqués comme exemples sont à personnaliser.

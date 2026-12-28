@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description" content="Réalisation professionnelle : installation et configuration de GLPI sur Debian">
+
+    <title>Réalisation 1 - Installation de GLPI | Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+/* Mise en page commune aux trois réalisations */
+.project-intro,
+.project-detail {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin: 0 0 35px;
+}
+
+.project-box,
+.project-detail > section,
+.project-section {
+    min-width: 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 25px;
+}
+
+.project-intro .project-box:first-child {
+    grid-column: span 1;
+}
+
+.project-detail > section:last-child {
+    grid-column: 1 / -1;
+}
+
+.project-box h2,
+.project-detail h2,
+.project-section h2 {
+    color: var(--text);
+    font: 600 21px "Manrope", sans-serif;
+    margin: 0 0 16px;
+}
+
+.project-box h3,
+.project-detail h3,
+.project-section h3 {
+    color: var(--accent);
+    font: 600 15px "Manrope", sans-serif;
+    margin: 22px 0 10px;
+}
+
+.project-box p,
+.project-detail p,
+.project-section p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.85;
+    margin: 0 0 12px;
+}
+
+.project-box p:last-child,
+.project-detail p:last-child,
+.project-section p:last-child {
+    margin-bottom: 0;
+}
+
+.project-detail ul,
+.project-detail ol,
+.project-section ul,
+.project-section ol {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.85;
+    padding-left: 21px;
+    margin: 12px 0;
+}
+
+.project-detail li,
+.project-section li {
+    margin-bottom: 7px;
+}
+
+.project-detail li strong,
+.project-section li strong {
+    color: var(--accent);
+}
+
+.project-section {
+    margin: 24px 0;
+}
+
+.project-section > p:not(.eyebrow):not(.step-number) {
+    max-width: 950px;
+}
+
+.step-number {
+    color: var(--accent) !important;
+    font-size: 11px !important;
+    font-weight: 700;
+    letter-spacing: .15em;
+    margin: 0 0 8px !important;
+}
+
+.tech-list,
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 18px;
+}
+
+.tech-list span,
+.tag-list span {
+    display: inline-block;
+    border: 1px solid #435449;
+    background: #1a2420;
+    color: var(--accent);
+    padding: 7px 11px;
+    font-size: 11px;
+    border-radius: 3px;
+}
+
+.competence {
+    display: inline-block;
+    background: var(--accent-dark);
+    color: var(--accent);
+    border: 1px solid #435449;
+    padding: 6px 11px;
+    border-radius: 3px;
+    font-size: 11px;
+    margin: 0 0 15px;
+}
+
+.analytics-info,
+.result-box {
+    background: #1a2420;
+    border: 1px solid #435449;
+    border-left: 3px solid var(--accent);
+    border-radius: 3px;
+    padding: 18px;
+    margin: 18px 0;
+}
+
+.analytics-info p,
+.result-box p {
+    color: #c4d0c8;
+    margin: 0;
+}
+
+.result-box h3 {
+    color: var(--accent);
+    margin: 0 0 10px;
+}
+
+.command {
+    background: #0e1013;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 13px 17px;
+    margin: 14px 0;
+    overflow-x: auto;
+}
+
+.command code {
+    color: var(--accent);
+    font-size: 12px;
+}
+
+.problem-card {
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 3px;
+    padding: 18px;
+    margin: 15px 0;
+}
+
+.problem-card h3 {
+    font-size: 15px;
+    margin: 0 0 10px;
+}
+
+.problem-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 6px 0;
+}
+
+.project-section .eyebrow,
+.project-box .eyebrow,
+.project-detail .eyebrow {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    margin-bottom: 10px;
+}
+
+.section,
+.screenshots-section {
+    margin: 38px 0;
+}
+
+.section-heading {
+    margin-bottom: 18px;
+}
+
+.section-heading h2,
+.screenshots-section > h2 {
+    color: var(--text);
+    font: 600 23px "Manrope", sans-serif;
+    margin: 0 0 10px;
+}
+
+.section-heading .eyebrow {
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: .16em;
+    margin-bottom: 8px;
+}
+
+.section-intro,
+.screenshots-section > p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.project-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 22px 0;
+}
+
+.proof-card {
+    min-width: 0;
+    margin: 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    overflow: hidden;
+    transition: border-color .25s, transform .25s;
+}
+
+.proof-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.proof-card img {
+    display: block;
+    width: 100%;
+    height: 245px;
+    object-fit: contain;
+    object-position: center;
+    padding: 10px;
+    background: #101216;
+}
+
+.proof-card figcaption {
+    min-height: 92px;
+    padding: 15px 16px;
+    border-top: 1px solid var(--line);
+}
+
+.proof-card figcaption strong {
+    display: block;
+    color: var(--accent);
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 7px;
+}
+
+.proof-card figcaption span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.page-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 35px 0 45px;
+}
+
+.page-bottom a {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.page-bottom a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+    .project-intro,
+    .project-detail {
+        grid-template-columns: 1fr;
+    }
+
+    .project-detail > section:last-child {
+        grid-column: auto;
+    }
+
+    .project-box,
+    .project-detail > section,
+    .project-section {
+        padding: 20px;
+    }
+
+    .project-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .proof-card img {
+        height: 220px;
+    }
+
+    .page-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <a class="brand" href="index.html">
+        <span class="brand-mark">P.</span>
+        <span>PORTFOLIO<small>BTS SIO</small></span>
+    </a>
+
+    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        ☰
+    </button>
+
+    <nav class="main-nav">
+        <a href="index.html">Accueil</a>
+        <a href="presentation.html">Présentation perso</a>
+        <a href="cv.html">CV</a>
+        <a href="documents.html">Documents officiels</a>
+        <a href="tableau-synthese.html">Tableau de synthèse</a>
+        <a href="realisations.html">Réalisations pro</a>
+        <a href="realisation-1.html" class="active" data-page="1">Réal 1</a>
+        <a href="realisation-2.html" data-page="2">Réal 2</a>
+        <a href="realisation-3.html" data-page="3">Réal 3</a>
+        <a href="veille.html">Veille techno &amp; juridique</a>
+        <a href="contact.html">Contact</a>
+        <a href="mentions-legales.html">Mentions légales</a>
+    </nav>
+</header>
+
+
+<main>
+
+    <!-- TITRE -->
+
+    <header class="page-header">
+
+        <p class="eyebrow">03 / RÉALISATIONS PROFESSIONNELLES</p>
+
+        <h1>Installation de <span>GLPI</span></h1>
+
+        <p class="lead">
+            C17 — Déployer un service informatique
+        </p>
+
+    </header>
+
+
+    <!-- PRESENTATION -->
+
+    <div class="project-intro">
+
+        <section class="project-box">
+
+            <p class="eyebrow">CONTEXTE DU PROJET</p>
+
+            <h2>Présentation de la situation</h2>
+
+            <p>
+                Dans le cadre de mes travaux pratiques, j'ai été placé
+                dans la situation d'un administrateur informatique
+                chargé de mettre en place plusieurs services pour une PME.
+            </p>
+
+            <p>
+                L'entreprise venait d'acquérir un serveur et souhaitait
+                héberger un site web, une base de données ainsi qu'un
+                outil permettant de centraliser et de suivre les demandes
+                d'assistance informatique de ses employés.
+            </p>
+
+            <p>
+                L'objectif était donc d'installer, de configurer et de
+                tester GLPI sur une machine virtuelle Linux afin de
+                proposer un service fonctionnel et accessible depuis
+                un navigateur web.
+            </p>
+
+        </section>
+
+
+        <section class="project-box">
+
+            <p class="eyebrow">ENVIRONNEMENT TECHNIQUE</p>
+
+            <h2>Outils utilisés</h2>
+
+            <div class="tech-list">
+                <span>Debian</span>
+                <span>Apache2</span>
+                <span>MariaDB</span>
+                <span>PHP 8.3</span>
+                <span>GLPI 11.0.13</span>
+                <span>Linux</span>
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- OBJECTIF -->
+
+    <section class="project-section">
+
+        <p class="eyebrow">OBJECTIF</p>
+
+        <h2>Ce que je devais réaliser</h2>
+
+        <p>
+            Mettre en place un serveur Linux capable d'héberger
+            l'application GLPI et sa base de données, puis vérifier
+            que l'application est accessible et opérationnelle.
+        </p>
+
+    </section>
+
+
+    <!-- ETAPE 1 -->
+
+    <section class="project-section">
+
+        <p class="step-number">ÉTAPE 01</p>
+
+        <h2>Installation et configuration du serveur</h2>
+
+        <p>
+            J'ai commencé par préparer l'environnement Linux en
+            installant les différents composants nécessaires au
+            fonctionnement de GLPI.
+        </p>
+
+        <p>
+            J'ai installé Apache2, qui permet d'héberger et de
+            rendre accessible l'application depuis un navigateur,
+            ainsi que MariaDB pour la gestion des données.
+        </p>
+
+        <p>
+            J'ai ensuite installé PHP 8.3 et les extensions nécessaires
+            au fonctionnement de GLPI.
+        </p>
+
+        <p>
+            Après avoir téléchargé GLPI depuis GitHub, j'ai extrait
+            les fichiers et placé l'application dans le répertoire :
+        </p>
+
+        <div class="command">
+            <code>/var/www/glpi</code>
+        </div>
+
+        <p>
+            Enfin, j'ai préparé la configuration Apache dans le fichier
+            <strong>/etc/apache2/sites-available/glpi.conf</strong>,
+            puis activé le site avec la commande :
+        </p>
+
+        <div class="command">
+            <code>a2ensite glpi.conf</code>
+        </div>
+
+    </section>
+
+
+    <!-- ETAPE 2 -->
+
+    <section class="project-section">
+
+        <p class="step-number">ÉTAPE 02</p>
+
+        <h2>Configuration de la base de données</h2>
+
+        <p>
+            J'ai utilisé MariaDB pour créer une base de données
+            nommée <strong>glpi</strong>.
+        </p>
+
+        <p>
+            J'ai également créé un utilisateur dédié à cette base
+            de données et lui ai attribué les privilèges nécessaires.
+        </p>
+
+        <p>
+            Cette configuration permet à GLPI de stocker et de
+            retrouver les informations liées à son fonctionnement.
+        </p>
+
+    </section>
+
+
+    <!-- ETAPE 3 -->
+
+    <section class="project-section">
+
+        <p class="step-number">ÉTAPE 03</p>
+
+        <h2>Configuration des permissions</h2>
+
+        <p>
+            Pour permettre à Apache d'accéder aux fichiers nécessaires
+            au fonctionnement de GLPI, j'ai configuré les permissions
+            des différents répertoires de l'application.
+        </p>
+
+        <p>
+            J'ai notamment attribué les droits nécessaires à
+            l'utilisateur système <strong>www-data</strong> sur
+            les dossiers de configuration, de fichiers et de marketplace.
+        </p>
+
+        <p>
+            Cette étape est importante pour assurer le bon fonctionnement
+            de l'application et éviter les erreurs liées aux droits d'accès.
+        </p>
+
+    </section>
+
+
+    <!-- PREUVES VISUELLES -->
+
+    <section class="project-section">
+
+        <p class="eyebrow">PREUVES DU TRAVAIL</p>
+
+        <h2>Captures d'écran du projet</h2>
+
+        <p>
+            Voici plusieurs illustrations des différentes étapes
+            de mon installation et de ma configuration de GLPI.
+        </p>
+
+        <div class="project-gallery">
+
+            <figure class="proof-card">
+
+                <img
+                    src="images/glpi1.png"
+                    alt="Capture de l'installation des composants du serveur"
+                    loading="lazy"
+                >
+
+                <figcaption>
+                    <strong>01 — Installation du serveur</strong>
+                    <span>
+                        Installation et configuration des services
+                        Apache, MariaDB et PHP.
+                    </span>
+                </figcaption>
+
+            </figure>
+
+
+            <figure class="proof-card">
+
+                <img
+                    src="images/glpi2.png"
+                    alt="Capture de la configuration MariaDB"
+                    loading="lazy"
+                >
+
+                <figcaption>
+                    <strong>02 — Base de données</strong>
+                    <span>
+                        Création de la base de données GLPI
+                        et de son utilisateur.
+                    </span>
+                </figcaption>
+
+            </figure>
+
+
+            <figure class="proof-card">
+
+                <img
+                    src="images/glpi3.png"
+                    alt="Capture de la configuration du serveur Apache"
+                    loading="lazy"
+                >
+
+                <figcaption>
+                    <strong>03 — Configuration Apache</strong>
+                    <span>
+                        Configuration du VirtualHost
+                        et activation du site GLPI.
+                    </span>
+                </figcaption>
+
+            </figure>
+
+
+            <figure class="proof-card">
+
+                <img
+                    src="images/glpi4.png"
+                    alt="Capture de l'interface de GLPI"
+                    loading="lazy"
+                >
+
+                <figcaption>
+                    <strong>04 — Résultat final</strong>
+                    <span>
+                        Interface de GLPI accessible
+                        depuis le navigateur web.
+                    </span>
+                </figcaption>
+
+            </figure>
+
+        </div>
+
+    </section>
+
+
+    <!-- ETAPE 4 -->
+
+    <section class="project-section">
+
+        <p class="step-number">ÉTAPE 04</p>
+
+        <h2>Vérifications et résolution des problèmes</h2>
+
+        <p>
+            Pendant l'installation, j'ai rencontré plusieurs difficultés
+            que j'ai dû analyser et résoudre.
+        </p>
+
+
+        <div class="problem-card">
+
+            <h3>Problème 1 — Permissions insuffisantes</h3>
+
+            <p>
+                Certains répertoires de GLPI ne disposaient pas
+                des droits nécessaires au fonctionnement de l'application.
+            </p>
+
+            <p>
+                <strong>Solution :</strong> utilisation de la commande
+                <code>chown</code> afin d'attribuer les permissions
+                appropriées à l'utilisateur www-data.
+            </p>
+
+        </div>
+
+
+        <div class="problem-card">
+
+            <h3>Problème 2 — Affichage de la page Apache par défaut</h3>
+
+            <p>
+                Lors de l'accès au serveur, la page Apache par défaut
+                apparaissait à la place de GLPI.
+            </p>
+
+            <p>
+                <strong>Solution :</strong> désactivation du site
+                par défaut avec <code>a2dissite 000-default.conf</code>,
+                puis rechargement du service Apache.
+            </p>
+
+        </div>
+
+
+        <div class="problem-card">
+
+            <h3>Problème 3 — Application des modifications</h3>
+
+            <p>
+                Après certaines modifications de configuration,
+                il était nécessaire de recharger les services
+                pour appliquer les changements.
+            </p>
+
+            <p>
+                <strong>Solution :</strong> utilisation de
+                <code>systemctl reload apache2</code>.
+            </p>
+
+        </div>
+
+
+        <p>
+            Pour contrôler le fonctionnement des services, j'ai
+            également utilisé les commandes :
+        </p>
+
+        <div class="command">
+            <code>systemctl status apache2</code>
+        </div>
+
+        <div class="command">
+            <code>systemctl status mariadb</code>
+        </div>
+
+        <div class="command">
+            <code>php -v</code>
+        </div>
+
+    </section>
+
+
+    <!-- ETAPE 5 -->
+
+    <section class="project-section">
+
+        <p class="step-number">ÉTAPE 05</p>
+
+        <h2>Finalisation et test de GLPI</h2>
+
+        <p>
+            Une fois les configurations terminées, j'ai accédé
+            à GLPI depuis un navigateur web en utilisant
+            l'adresse IP ou le nom du serveur.
+        </p>
+
+        <p>
+            J'ai ensuite suivi l'assistant d'installation de GLPI
+            afin de finaliser la configuration de l'application
+            et sa connexion à la base de données MariaDB.
+        </p>
+
+        <div class="result-box">
+
+            <h3>Résultat obtenu</h3>
+
+            <p>
+                Le serveur a été préparé pour héberger GLPI.
+                L'application peut être configurée et utilisée
+                comme outil de gestion de parc informatique
+                et de suivi des tickets d'assistance.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- BILAN -->
+
+    <section class="project-section">
+
+        <p class="eyebrow">BILAN PERSONNEL</p>
+
+        <h2>Compétences développées</h2>
+
+        <p>
+            Ce projet m'a permis de mettre en pratique plusieurs
+            compétences liées à l'administration des systèmes
+            et au déploiement de services informatiques.
+        </p>
+
+        <ul>
+            <li>Installer et configurer un serveur web Apache.</li>
+            <li>Installer et administrer une base de données MariaDB.</li>
+            <li>Configurer PHP et ses extensions.</li>
+            <li>Gérer les permissions sous Linux.</li>
+            <li>Vérifier le fonctionnement des services.</li>
+            <li>Diagnostiquer et résoudre des problèmes techniques.</li>
+            <li>Déployer une application web sur un serveur Linux.</li>
+        </ul>
+
+        <p>
+            J'ai également appris à mieux comprendre les dépendances
+            entre les différents services nécessaires au fonctionnement
+            d'une application web.
+        </p>
+
+        <div class="tag-list">
+            <span>Debian</span>
+            <span>Apache2</span>
+            <span>MariaDB</span>
+            <span>PHP</span>
+            <span>GLPI</span>
+            <span>Administration Linux</span>
+        </div>
+
+    </section>
+
+
+    <!-- NAVIGATION -->
+
+    <div class="page-bottom">
+
+        <a href="realisations.html">
+            ← Retour aux réalisations
+        </a>
+
+        <a href="realisation-2.html">
+            Réalisation suivante →
+        </a>
+
+    </div>
+
+</main>
+
+
+<footer class="site-footer">
+    <a class="brand" href="index.html">
+        <span class="brand-mark">P.</span>
+        <span>PORTFOLIO<small>BTS SIO</small></span>
+    </a>
+    <p>Portfolio étudiant · BTS SIO</p>
+    <a href="mentions-legales.html">Mentions légales</a>
+</footer>
+
+<script src="js/main.js"></script>
+
+</body>
+</html>
